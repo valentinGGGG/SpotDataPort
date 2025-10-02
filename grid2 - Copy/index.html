@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SpotPort</title>
+
+<!-- <a href="../index.html" class="home-button">Return to Home</a> -->
+
+<style>
+  .home-button {
+    position: fixed;
+    bottom: 20px;  
+    right: 20px;  
+    padding: 10px 15px;
+    background: #797979;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  .home-button:hover {
+    background: #2980b9;
+  }
+
+  ol {
+    all: unset; 
+    display: grid;
+    grid-template-columns: repeat(34, 1fr);
+    grid-template-rows: repeat(21, 1fr);
+    list-style: none;
+    width: 90vw;
+    max-width: 1200px;
+    aspect-ratio: 34 / 21;
+    margin: 350px auto;
+    border: 2px dashed white;
+    position: relative;
+    background-color: black;
+  }
+
+  li {
+    aspect-ratio: 1 / 1;
+    border: 2px dotted black;
+    grid-area: var(--ga1);
+    animation: cycle 16s infinite;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+  }
+
+  /* Subdivided cells */
+  li.subgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  li.subgrid .subcell {
+    background-size: cover;
+    background-position: center;
+  }
+
+  :root {
+    --pos1: 1 / 1 / 22 / 22;    
+    --pos2: 1 / 22 / 23 / 35;   
+    --pos3: 14 / 27 / 22 / 35;  
+    --pos4: 17 / 22 / 22 / 27;  
+    --pos5: 14 / 22 / 17 / 25;  
+    --pos6: 14 / 25 / 17 / 27;  
+    --pos7: 16 / 26 / 17 / 27;  
+    --pos8: 16 / 25 / 17 / 26;  
+  }
+
+  li:nth-of-type(1) { animation-delay: 0s;  }
+  li:nth-of-type(2) { animation-delay: -2s; }
+  li:nth-of-type(3) { animation-delay: -4s; }
+  li:nth-of-type(4) { animation-delay: -6s; }
+  li:nth-of-type(5) { animation-delay: -8s; }
+  li:nth-of-type(6) { animation-delay: -10s;}
+  li:nth-of-type(7) { animation-delay: -12s;}
+  li:nth-of-type(8) { animation-delay: -14s;}
+
+  @keyframes cycle {
+    0%    { grid-area: var(--pos1); }
+    12.5% { grid-area: var(--pos2); }
+    25%   { grid-area: var(--pos3); }
+    37.5% { grid-area: var(--pos4); }
+    50%   { grid-area: var(--pos5); }
+    62.5% { grid-area: var(--pos6); }
+    75%   { grid-area: var(--pos7); }
+    87.5% { grid-area: var(--pos8); }
+    100%  { grid-area: var(--pos1); }
+  }
+</style>
+</head>
+<body>
+
+<ol id="golden-grid">
+  <!-- examples: first two items have explicit 4-image sets via data-subimages -->
+  <!-- <li data-subimages='["covers1/red/mahal.jpg","covers1/red/glimmofgod.jpg","covers1/red/sd2.jpg","covers1/red/passionones.jpg"]'>
+    <img src="covers1/red/passionones.jpg" alt="Image 1">
+  </li>
+  <li data-subimages='["covers1/orange/electriclady.jpg" , "covers1/orange/steviekeyoflife.jpg" , "covers1/orange/apollo21.jpg" , "covers1/orange/partinggifts.jpg"]'>
+    <img src="covers1/orange/apollo21.jpg" alt="Image 2">
+  </li> -->
+    <!-- map each chip to the images in the color folders -->
+    <!-- chip1 -> red -->
+    <li data-subimages='["covers1/red/glimmofgod.jpg","covers1/red/sd2.jpg","covers1/red/mahal.jpg","covers1/red/passionones.jpg"]'>
+      <img src="covers1/red/passionones.jpg" alt="Image 1">
+    </li>
+    <!-- chip2 -> orange -->
+    <li data-subimages='["covers1/orange/apollo21.jpg","covers1/orange/electriclady.jpg","covers1/orange/partinggifts.jpg","covers1/orange/steviekeyoflife.jpg"]'>
+      <img src="covers1/orange/apollo21.jpg" alt="Image 2">
+    </li>
+    <!-- chip3 -> yellow -->
+    <li data-subimages='["covers1/yellow/MGMT_-_Little_Dark_Age.png","covers1/yellow/godcomplex.jpg","covers1/yellow/this old dog.png","covers1/yellow/youredead.jpg"]'>
+      <img src="covers1/yellow/MGMT_-_Little_Dark_Age.png" alt="Image 3">
+    </li>
+    <!-- chip4 -> green (chipgree) -->
+    <li data-subimages='["covers1/green/living.jpeg","covers1/green/skinned.jpg","covers1/green/soul trash.jpg","covers1/green/windows96.jpg"]'>
+      <img src="covers1/green/soul trash.jpg" alt="Image 4">
+    </li>
+    <!-- chip5 -> blue (chip5bl) -->
+    <li data-subimages='["covers1/blue/chaosnow.jpg","covers1/blue/pixelbath.jpg","covers1/blue/softscars.png","covers1/blue/twostar.jpg"]'>
+      <img src="covers1/blue/twostar.jpg" alt="Image 5">
+    </li>
+    <!-- chip6 -> indigo (chip6ind) -->
+    <li data-subimages='["covers1/indigo/atrocity.jpg","covers1/indigo/catchingchickens.jpg","covers1/indigo/flamgara.png","covers1/indigo/sparrowscreek.jpg"]'>
+      <img src="covers1/indigo/catchingchickens.jpg" alt="Image 6">
+    </li>
+    <!-- chip8 -> violet (chip8vil) -->
+    <li data-subimages='["covers1/violet/atrocity.jpg","covers1/violet/currents1.png","covers1/violet/scenic route.jpg","covers1/violet/zones without people.jpg"]'>
+      <img src="covers1/violet/atrocity.jpg" alt="Image 7">
+    </li>
+    <!-- chip7 -> b/w (chip7grey) -->
+    <li data-subimages='["b/w/backstagerager.jpeg","b/w/bmt.jpg","b/w/yourdaywillcome.jpg","b/w/pinball.jpeg"]'>
+      <img src="b/w/yourdaywillcome.jpg" alt="Image 8">
+    </li>
+</ol>
+
+<script>
+// Click-to-subdivide logic
+document.querySelectorAll("ol li").forEach(cell => {
+  cell.addEventListener("click", () => {
+    // helper: parse data-subimages (allow JSON array or comma-separated)
+    function parseSubimages(attr) {
+      if (!attr) return null;
+      attr = attr.trim();
+      // try JSON first
+      if ((attr.startsWith('[') && attr.endsWith(']')) || attr.startsWith('{')) {
+        try { return JSON.parse(attr); } catch (e) { /* fallthrough */ }
+      }
+      // fallback: CSV
+      return attr.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    // If not yet subdivided → subdivide into 2x2 using per-cell images when provided
+    if (!cell.classList.contains("subgrid")) {
+      const img = cell.querySelector("img");
+      const originalSrc = img ? img.getAttribute("src") : "";
+
+      // store original for revert
+      cell.dataset.originalSrc = originalSrc;
+
+      // get candidate subimages
+      const attr = cell.getAttribute('data-subimages');
+      const candidates = parseSubimages(attr) || [];
+
+      // ensure we have exactly 4 images: use candidates in order, then fill with originalSrc if needed
+      const subSources = [];
+      for (let i = 0; i < 4; i++) {
+        subSources.push(candidates[i] || candidates[i % candidates.length] || originalSrc || '');
+      }
+
+      cell.classList.add("subgrid");
+      cell.innerHTML = ""; // clear the <img>
+      for (let i = 0; i < 4; i++) {
+        const sub = document.createElement("div");
+        sub.className = "subcell";
+        const src = subSources[i];
+        if (src) {
+          sub.style.backgroundImage = `url('${src}')`;
+        }
+        sub.style.backgroundSize = "100% 100%";
+        sub.style.backgroundPosition = "center";
+        // also store the src on the sub for potential use
+        sub.dataset.src = src;
+        cell.appendChild(sub);
+      }
+    } 
+    // If already subdivided → revert to single image (use stored originalSrc or first sub)
+    else {
+      const original = cell.dataset.originalSrc;
+      const firstSub = cell.querySelector('.subcell');
+      const fallbackSrc = firstSub ? (firstSub.dataset.src || '').replace(/^url\(['"]?/, '').replace(/['"]?\)$/, '') : '';
+      const src = original || fallbackSrc || '';
+      cell.classList.remove("subgrid");
+      cell.innerHTML = `<img src="${src}" alt="Image">`;
+      delete cell.dataset.originalSrc;
+    }
+  });
+});
+
+// ---- Spacebar pause/resume ----
+let paused = false;
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space") {
+    e.preventDefault(); // stop page scrolling
+    paused = !paused;
+    document.querySelectorAll("ol li").forEach(cell => {
+      cell.style.animationPlayState = paused ? "paused" : "running";
+    });
+  }
+});
+</script>
+
+</body>
+</html>
